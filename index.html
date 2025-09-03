@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Site Simple</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #333;
+        }
+        input {
+            padding: 5px;
+            margin: 5px;
+        }
+        button {
+            padding: 5px 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .download {
+            display: inline-block;
+            margin: 10px;
+            padding: 5px 10px;
+            background-color: #dc3545;
+            color: white;
+            text-decoration: none;
+        }
+        .download:hover {
+            background-color: #a71d2a;
+        }
+        .balle {
+            width: 30px;
+            height: 30px;
+            background-color: #ff4500;
+            border-radius: 50%;
+            margin: 20px auto;
+            position: relative;
+            animation: rebond 0.8s infinite alternate;
+        }
+        @keyframes rebond {
+            0% { top: 0; }
+            100% { top: 50px; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Mon Site</h1>
+    <input type="text" id="nom" placeholder="Nom">
+    <input type="text" id="prenom" placeholder="Prénom">
+    <button onclick="afficher()">Afficher</button>
+    <p id="resultat"></p>
+    <a href="document.txt" download class="download">Télécharger document.txt</a>
+    <div class="balle"></div>
+
+    <script>
+        function afficher() {
+            let nom = document.getElementById("nom").value;
+            let prenom = document.getElementById("prenom").value;
+            document.getElementById("resultat").innerText = nom && prenom ? `Salut, ${prenom} ${nom} !` : "Entrez votre nom et prénom.";
+        }
+    </script>
+</body>
+</html>
